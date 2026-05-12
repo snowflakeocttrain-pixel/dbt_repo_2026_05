@@ -1,0 +1,36 @@
+version: 2
+
+models:
+    - name: revenue
+      description: "This model created for calculating the revenue"
+      columns:
+          - name: revenue
+            description: "this column is a derived column quantity*price"
+            tests:
+                - negative_check
+                - not_null
+
+    - name: emp_gt_avg
+      description: "This model calculates employees earning more than their dept average"
+      columns:
+          - name: salary
+            description: "The primary key for this table"
+            tests:
+                - negative_check
+                - not_null
+                - unique
+sources:
+  - name: RAW_DATA # this is the source_name
+    database: DBT
+    schema: RAW_DATA
+    tables:
+      - name: PRODUCTS
+        columns:
+          - name: UNIT_PRICE
+            tests:
+              - negative_check 
+      - name: SALES
+        columns:
+          - name: UNITS_SOLD
+            tests:
+              - negative_check                    

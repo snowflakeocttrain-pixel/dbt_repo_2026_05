@@ -41,5 +41,5 @@ models:
     example:
       +materialized: table
     my_custom_models:
-      +materialized: table
+      +materialized: view
       +transient: false
